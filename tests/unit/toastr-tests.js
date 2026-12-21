@@ -78,7 +78,7 @@
         var $toast;
         var msg = sampleMsg + '<br/><br/><button type="button">Clear</button>';
         //Act
-        $toast = toastr.info(msg, sampleTitle + '-1');
+        $toast = toastr.info(msg, sampleTitle + '-1', { escapeHtml: false });
         $toast.find('button').focus();
         toastr.clear($toast, { force: true });
         var $container = toastr.getContainer();
@@ -326,8 +326,52 @@
 
     module('escape html', {
         teardown: function () {
-            toastr.options.escapeHtml = false;
+            delete toastr.options.escapeHtml;
         }
+    });
+    test('default - html is escaped without setting any option', 3, function () {
+        //Arrange
+        //Act
+        var $toast = toastr.info('html <img src=x onerror="window.toastrXss=true"> message', 'html <u>title</u>');
+        //Assert
+        equal($toast.find('div.toast-title').html(), 'html &lt;u&gt;title&lt;/u&gt;', 'Title is escaped by default');
+        equal($toast.find('div.toast-message img').length, 0, 'No element is created from the message');
+        equal($toast.find('div.toast-message').text(), 'html <img src=x onerror="window.toastrXss=true"> message', 'Message is shown as text');
+        //Teardown
+        $toast.remove();
+        clearContainerChildren();
+    });
+    test('opt out - html is rendered when escapeHtml is false', 4, function () {
+        //Arrange
+        //Act
+        var $global;
+        var $toast = toastr.info('html <strong>message</strong>', 'html <u>title</u>', { escapeHtml: false });
+        toastr.options.escapeHtml = false;
+        $global = toastr.info('html <strong>message</strong>', 'html <u>title</u>');
+        //Assert
+        equal($toast.find('div.toast-title u').length, 1, 'Title html is rendered with a per-toast override');
+        equal($toast.find('div.toast-message strong').length, 1, 'Message html is rendered with a per-toast override');
+        equal($global.find('div.toast-title u').length, 1, 'Title html is rendered with the global option');
+        equal($global.find('div.toast-message strong').length, 1, 'Message html is rendered with the global option');
+        //Teardown
+        $toast.remove();
+        $global.remove();
+        clearContainerChildren();
+    });
+    test('default - non-string messages still work', 3, function () {
+        //Arrange
+        var $node = $('<em>node</em>');
+        //Act
+        var $number = toastr.info(42, 7);
+        var $jq = toastr.info($node);
+        //Assert
+        equal($number.find('div.toast-message').text(), '42', 'Number message is shown');
+        equal($number.find('div.toast-title').text(), '7', 'Number title is shown');
+        equal($jq.find('div.toast-message em').length, 1, 'jQuery object message is appended as an element');
+        //Teardown
+        $number.remove();
+        $jq.remove();
+        clearContainerChildren();
     });
     test('info - escape html', 2, function () {
         //Arrange

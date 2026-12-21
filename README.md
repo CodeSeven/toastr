@@ -1,11 +1,23 @@
 # toastr
 **toastr** is a Javascript library for non-blocking notifications. jQuery is required. The goal is to create a simple core library that can be customized and extended.
 
-[![Build Status](https://travis-ci.org/CodeSeven/toastr.svg)](https://travis-ci.org/CodeSeven/toastr)
-Browser testing provided by BrowserStack.
+[![CI](https://github.com/CodeSeven/toastr/actions/workflows/ci.yml/badge.svg)](https://github.com/CodeSeven/toastr/actions/workflows/ci.yml)
+
+## Project Status
+toastr is feature complete and in maintenance mode. No new features are planned, and issues and pull requests are not being reviewed. Only critical security fixes will be considered; see [SECURITY.md](SECURITY.md).
 
 ## Current Version
-2.1.4
+3.0.0
+
+### Upgrading from 2.x
+Version 3.0.0 has one breaking change: `escapeHtml` now defaults to `true`, so HTML in a toast title or message is shown as text instead of being rendered. If you pass trusted HTML that you wrote yourself, opt out:
+
+```js
+toastr.options.escapeHtml = false; // globally
+toastr.info('<b>Saved</b>', 'Done', { escapeHtml: false }); // or for a single toast
+```
+
+Never set `escapeHtml` to `false` for text that comes from users or other untrusted sources.
 
 ## Demo
 - Demo can be found at http://codeseven.github.io/toastr/demo.html
@@ -118,9 +130,11 @@ toastr.success('We do have the Kapua suite available.', 'Turtle Bay Resort', {ti
 ```
 
 ### Escape HTML characters
-In case you want to escape HTML characters in title and message
+HTML characters in the title and message are escaped by default. To render trusted HTML, turn escaping off
 
-	toastr.options.escapeHtml = true;
+	toastr.options.escapeHtml = false;
+
+Only do this for HTML you wrote yourself. Rendering untrusted text as HTML allows cross-site scripting.
 
 ### Close Button
 Optionally enable a close button

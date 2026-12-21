@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: QUnit (${{ matrix.jquery }}, ${{ matrix.source }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        jquery: [jquery-1, jquery-3]
+        source: [toastr.js, build/toastr.min.js]
+    defaults:
+      run:
+        working-directory: tests/ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/ci/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+        env:
+          JQUERY: ${{ matrix.jquery }}
+          TOASTR_SRC: ${{ matrix.source }}

@@ -1,3 +1,17 @@
+# 3.0.0 (2026-12-21)
+
+## Breaking Changes
+- `escapeHtml` now defaults to `true`. HTML in a toast title or message is shown as text unless you set `escapeHtml: false`. This addresses the XSS report in #689 (SNYK-JS-TOASTR-2396430).
+
+## Bug Fixes
+- Escaping no longer throws on non-string titles and messages. Numbers are converted to text; DOM nodes and jQuery objects are appended as before.
+
+## Dev Ops
+- Tests run in GitHub Actions on headless Chromium against jQuery 1.12 and 3.x, for both `toastr.js` and `build/toastr.min.js`. Travis CI config removed.
+
+## Project Status
+- toastr is in maintenance mode. Only critical security fixes will be considered.
+
 # 6454acf14 (2017-12-08)
 _No official release because there are only CI changes._
 
