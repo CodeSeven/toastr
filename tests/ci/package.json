@@ -1,0 +1,13 @@
+{
+  "name": "toastr-ci-tests",
+  "private": true,
+  "description": "Runs the toastr QUnit suite in headless Chromium. Kept apart from the root package so CI does not need the legacy gulp/karma toolchain.",
+  "scripts": {
+    "test": "node run-qunit.js"
+  },
+  "devDependencies": {
+    "jquery-1": "npm:jquery@1.12.4",
+    "jquery-3": "npm:jquery@3.7.1",
+    "playwright": "1.63.0"
+  }
+}

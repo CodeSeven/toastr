@@ -247,6 +247,7 @@
                 rtl: $('#rtl').prop('checked'),
                 positionClass: $('#positionGroup input:radio:checked').val() || 'toast-top-right',
                 preventDuplicates: $('#preventDuplicates').prop('checked'),
+                escapeHtml: false, // the demo messages are trusted, hard-coded HTML
                 onclick: null
             };
 

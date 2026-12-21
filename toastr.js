@@ -33,7 +33,7 @@
                 options: {},
                 subscribe: subscribe,
                 success: success,
-                version: '2.1.4',
+                version: '3.0.0',
                 warning: warning
             };
 
@@ -182,7 +182,7 @@
                     timeOut: 5000, // Set timeOut and extendedTimeOut to 0 to make it sticky
                     titleClass: 'toast-title',
                     messageClass: 'toast-message',
-                    escapeHtml: false,
+                    escapeHtml: true, // set to false only for trusted, developer-authored HTML
                     target: 'body',
                     closeHtml: '<button type="button">&times;</button>',
                     closeClass: 'toast-close-button',
@@ -252,7 +252,12 @@
                         source = '';
                     }
 
-                    return source
+                    // DOM nodes and jQuery objects are not markup strings; pass them through
+                    if (typeof source === 'object' && (source.nodeType || source.jquery)) {
+                        return source;
+                    }
+
+                    return String(source)
                         .replace(/&/g, '&amp;')
                         .replace(/"/g, '&quot;')
                         .replace(/'/g, '&#39;')
